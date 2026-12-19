@@ -1,11 +1,12 @@
-﻿from playwright.sync_api import Page, expect
+﻿import re
+from playwright.sync_api import Page, expect
 
 def test_add_items_to_cart(logged_in_page: Page):
     logged_in_page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click()
     expect(logged_in_page.locator('[data-test="shopping-cart-badge"]')).to_have_text("1")
 
     logged_in_page.locator('[data-test="shopping-cart-link"]').click()
-    expect(logged_in_page).to_have_url("**/cart.html")
+    expect(logged_in_page).to_have_url(re.compile(".*cart.html"))
     expect(logged_in_page.locator('[data-test="inventory-item-name"]')).to_have_text("Sauce Labs Backpack")
 
 def test_end_to_end_checkout(logged_in_page: Page):
